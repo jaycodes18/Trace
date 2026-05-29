@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-space text-white font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-violet-dim rounded-full;
+  }
+
+  /* Remove number input arrows */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(17, 17, 32, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+  }
+
+  .glass-card-violet {
+    background: rgba(124, 111, 247, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(124, 111, 247, 0.2);
+    border-radius: 20px;
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 30px rgba(124, 111, 247, 0.25), 0 0 60px rgba(124, 111, 247, 0.1);
+  }
+
+  .glow-mint {
+    box-shadow: 0 0 30px rgba(0, 212, 160, 0.25), 0 0 60px rgba(0, 212, 160, 0.1);
+  }
+
+  .glow-coral {
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.25), 0 0 60px rgba(255, 107, 107, 0.1);
+  }
+
+  .text-gradient-violet {
+    background: linear-gradient(135deg, #A78BFA 0%, #7C6FF7 50%, #5B50E8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-mint {
+    background: linear-gradient(135deg, #34EAB9 0%, #00D4A0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-semibold text-white transition-all duration-200 active:scale-95;
+    background: linear-gradient(135deg, #7C6FF7 0%, #5B50E8 100%);
+    box-shadow: 0 4px 20px rgba(124, 111, 247, 0.4);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 28px rgba(124, 111, 247, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 rounded-2xl font-semibold transition-all duration-200 active:scale-95;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl font-medium text-white placeholder-white/30 transition-all duration-200 outline-none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .input-field:focus {
+    border-color: rgba(124, 111, 247, 0.5);
+    background: rgba(124, 111, 247, 0.05);
+    box-shadow: 0 0 0 3px rgba(124, 111, 247, 0.1);
+  }
+
+  .badge-essential {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(0, 212, 160, 0.15);
+    color: #00D4A0;
+    border: 1px solid rgba(0, 212, 160, 0.3);
+  }
+
+  .badge-reduce {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(245, 158, 11, 0.15);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .badge-cut {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(255, 107, 107, 0.15);
+    color: #FF6B6B;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+}
+
+/* Blob background animations */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Range input styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C6FF7, #5B50E8);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(124,111,247,0.5);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #7C6FF7 var(--val, 50%), rgba(255,255,255,0.1) var(--val, 50%));
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* Page wrapper */
+.page-container {
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hover glow on glass cards */
+.glass-card {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.glass-card:hover {
+  border-color: rgba(124,111,247,0.14);
+  box-shadow: 0 4px 30px rgba(124,111,247,0.08);
+}
+
+/* Noise texture overlay for hero cards */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Better focus ring */
+*:focus-visible {
+  outline: 2px solid rgba(124,111,247,0.6);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
